@@ -13,12 +13,16 @@ export default function Signin() {
     username: "",
     password: "",
   });
+  const [error, setError] = useState("");
   const { setCurrentUser } = useAccountContext();
   const router = useRouter();
 
   const signin = async () => {
     const user = await client.signin(credentials).catch(() => null);
-    if (!user) return;
+    if (!user) {
+      setError("Invalid username or password.");
+      return;
+    }
     setCurrentUser(user);
     router.push("/dashboard");
   };
@@ -50,6 +54,7 @@ export default function Signin() {
         placeholder="sample note"
         className={field}
       />
+      {error && <p id="wd-signin-error" className="mb-2 text-sm text-red-600">{error}</p>}
       <button
         type="button"
         onClick={signin}

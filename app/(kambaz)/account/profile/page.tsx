@@ -9,6 +9,7 @@ const field = "mb-2 w-full rounded border border-neutral-300 px-3 py-2";
 
 export default function Profile() {
   const [profile, setProfile] = useState<User | null>(null);
+  const [message, setMessage] = useState("");
   const { currentUser, setCurrentUser } = useAccountContext();
   const router = useRouter();
 
@@ -23,6 +24,7 @@ export default function Profile() {
   const updateProfile = async () => {
     if (!profile) return;
     setCurrentUser(await client.updateUser(profile));
+    setMessage("Profile updated.");
   };
 
   const signout = async () => {
@@ -84,6 +86,11 @@ export default function Profile() {
         <option value="STUDENT">Student</option>
         <option value="TA">TA</option>
       </select>
+      {message && (
+        <p id="wd-profile-message" className="mb-2 text-sm text-green-700">
+          {message}
+        </p>
+      )}
       <button
         type="button"
         onClick={updateProfile}
