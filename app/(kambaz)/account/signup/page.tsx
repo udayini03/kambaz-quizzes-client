@@ -12,6 +12,7 @@ const field = "mb-2 w-full rounded border border-neutral-300 px-3 py-2";
 export default function Signup() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [role, setRole] = useState("STUDENT");
   const [error, setError] = useState("");
   const { setCurrentUser } = useAccountContext();
   const router = useRouter();
@@ -20,7 +21,7 @@ export default function Signup() {
     if (!username || !password) return;
     try {
       const { _id: _ignored, ...blank } = emptyUser;
-      const user = await client.signup({ ...blank, username, password, role: "STUDENT" });
+      const user = await client.signup({ ...blank, username, password, role });
       setCurrentUser(user);
       router.push("/account/profile");
     } catch (e) {
@@ -48,6 +49,18 @@ export default function Signup() {
         value={password}
         onChange={(e) => setPassword(e.target.value)}
       />
+      <label htmlFor="wd-signup-role" className="mb-1 block text-sm font-medium">
+        I am a
+      </label>
+      <select
+        id="wd-signup-role"
+        className={field}
+        value={role}
+        onChange={(e) => setRole(e.target.value)}
+      >
+        <option value="STUDENT">Student</option>
+        <option value="FACULTY">Faculty</option>
+      </select>
       {error && <p id="wd-signup-error" className="mb-2 text-sm text-red-600">{error}</p>}
       <button
         type="button"

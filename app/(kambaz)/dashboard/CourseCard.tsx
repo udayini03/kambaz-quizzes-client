@@ -7,12 +7,14 @@ import type { Course } from "../store/coursesStore";
 export default function CourseCard({
   course,
   enrolledIds,
+  canEdit,
   onChange,
   onEdit,
   onDelete,
 }: {
   course: Course;
   enrolledIds: string[];
+  canEdit: boolean;
   onChange: () => Promise<void>;
   onEdit: () => void;
   onDelete: () => void;
@@ -59,28 +61,32 @@ export default function CourseCard({
             >
               Go
             </button>
-            <button
-              type="button"
-              id="wd-edit-course-click"
-              className="inline-flex items-center justify-center rounded bg-yellow-400 px-3 py-1.5 text-sm"
-              onClick={(event) => {
-                event.preventDefault();
-                onEdit();
-              }}
-            >
-              Edit
-            </button>
-            <button
-              type="button"
-              id="wd-delete-course-click"
-              className="inline-flex items-center justify-center rounded bg-red-600 px-3 py-1.5 text-sm text-white"
-              onClick={(event) => {
-                event.preventDefault();
-                onDelete();
-              }}
-            >
-              Delete
-            </button>
+            {canEdit && (
+              <>
+                <button
+                  type="button"
+                  id="wd-edit-course-click"
+                  className="inline-flex items-center justify-center rounded bg-yellow-400 px-3 py-1.5 text-sm"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onEdit();
+                  }}
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  id="wd-delete-course-click"
+                  className="inline-flex items-center justify-center rounded bg-red-600 px-3 py-1.5 text-sm text-white"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onDelete();
+                  }}
+                >
+                  Delete
+                </button>
+              </>
+            )}
             {enrolled !== null && (
               <button
                 type="button"
