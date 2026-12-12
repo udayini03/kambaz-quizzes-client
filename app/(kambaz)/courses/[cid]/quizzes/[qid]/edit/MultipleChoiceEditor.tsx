@@ -44,8 +44,9 @@ export default function MultipleChoiceEditor({
           >
             {choice.correct ? "Correct Answer" : "Possible Answer"}
           </label>
-          <input
+          <textarea
             id={`${name}-answer-${index}`}
+            rows={2}
             value={choice.text}
             placeholder={`Answer ${index + 1}`}
             onChange={(e) => updateText(choice._id, e.target.value)}
