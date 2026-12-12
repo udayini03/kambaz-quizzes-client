@@ -8,11 +8,9 @@ export default function Breadcrumb({
   course: { name: string } | undefined;
 }) {
   const pathname = usePathname() ?? "";
-  const section = pathname.split("/").pop() ?? "";
-  const label =
-    section === "table"
-      ? "People"
-      : section.charAt(0).toUpperCase() + section.slice(1);
+  // /courses/:cid/<section>/... -> the course section, e.g. "quizzes"
+  const section = pathname.split("/")[3] ?? "";
+  const label = section.charAt(0).toUpperCase() + section.slice(1);
   return (
     <span>
       {course?.name} &gt; {label}

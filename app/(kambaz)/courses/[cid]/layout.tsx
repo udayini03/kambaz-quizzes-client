@@ -53,9 +53,6 @@ export default function CoursesLayout({
           id="wd-course-nav-toggle"
         />
         <Breadcrumb course={course} />
-        <span id="wd-course-id" className="ms-2 text-base text-neutral-500">
-          ({course?._id})
-        </span>
       </h2>
       <hr className="my-3" />
       <div className="flex gap-4">
